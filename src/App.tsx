@@ -4,7 +4,9 @@ import { Canvas } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import { PointerEvents } from "@react-three/xr";
 import { OrbitHandles } from "@react-three/handle";
+import { loadStl } from "@/utils/loadStl.ts";
 
+loadStl();
 function App() {
   return (
     <div className={"min-h-screen flex flex-col"}>
