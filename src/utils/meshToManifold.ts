@@ -2,8 +2,21 @@ import type { Manifold } from "manifold-3d";
 import { manifold } from "./manifold";
 import { BufferAttribute, BufferGeometry } from "three";
 
+function prepareGeometryForManifold(g: BufferGeometry, tolerance = 1e-4) {
+  // Clone so we don't mutate original
+  let geom = g.clone();
+
+  // Ensure we have a sane triangle structure
+  if (!geom.getAttribute("position")) {
+    throw new Error("Geometry has no 'position' attribute");
+  }
+
+  // geom = mergeVertices(geom, tolerance);
+
+  return geom;
+}
 export function threeMeshToManifold(g: BufferGeometry): Manifold {
-  const geom = toNonIndexedGeometry(g);
+  const geom = prepareGeometryForManifold(g);
 
   const posAttr = geom.getAttribute("position") as BufferAttribute;
   if (!posAttr) {
@@ -31,18 +44,11 @@ export function threeMeshToManifold(g: BufferGeometry): Manifold {
   };
   console.log(meshData);
   try {
-    return new manifold.Manifold(new manifold.Mesh(meshData));
+    const mesh = new manifold.Mesh(meshData);
+    mesh.merge();
+    console.log(mesh);
+    return new manifold.Manifold(mesh);
   } catch (e) {
     console.error("Failed to create Manifold from mesh data", e);
   }
-}
-
-function toNonIndexedGeometry(geom: BufferGeometry) {
-  geom = geom.clone();
-
-  // Ensure triangles, non-indexed
-  if (geom.index) {
-    geom = geom.toNonIndexed();
-  }
-  return geom;
 }

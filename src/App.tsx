@@ -22,7 +22,7 @@ function App() {
           <OrbitHandles />
 
           <mesh>
-            <boxGeometry args={[1, 1, 1]} />
+            <cylinderGeometry args={[1, 1, 1]} />
             <meshStandardMaterial color={"orange"} />
           </mesh>
         </Canvas>
