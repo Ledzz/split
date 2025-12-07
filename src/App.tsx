@@ -5,9 +5,13 @@ import { Environment } from "@react-three/drei";
 import { PointerEvents } from "@react-three/xr";
 import { OrbitHandles } from "@react-three/handle";
 import { loadStl } from "@/utils/loadStl.ts";
+import { useEffect, useState } from "react";
 
-loadStl();
 function App() {
+  const [mesh, setMesh] = useState();
+  useEffect(() => {
+    loadStl().then(setMesh);
+  }, []);
   return (
     <div className={"min-h-screen flex flex-col"}>
       <Navbar01 />
@@ -21,10 +25,11 @@ function App() {
           <PointerEvents />
           <OrbitHandles />
 
-          <mesh>
-            <cylinderGeometry args={[1, 1, 1]} />
-            <meshStandardMaterial color={"orange"} />
-          </mesh>
+          {/*<mesh>*/}
+          {/*  <cylinderGeometry args={[1, 1, 1]} />*/}
+          {/*  <meshStandardMaterial color={"orange"} />*/}
+          {/*</mesh>*/}
+          {mesh ? <primitive object={mesh} /> : null}
         </Canvas>
       </div>
     </div>
