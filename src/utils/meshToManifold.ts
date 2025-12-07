@@ -42,11 +42,9 @@ export function threeMeshToManifold(g: BufferGeometry): Manifold {
     vertProperties,
     triVerts,
   };
-  console.log(meshData);
   try {
     const mesh = new manifold.Mesh(meshData);
     mesh.merge();
-    console.log(mesh);
     return new manifold.Manifold(mesh);
   } catch (e) {
     console.error("Failed to create Manifold from mesh data", e);
