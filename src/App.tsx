@@ -7,14 +7,18 @@ import {
   PerspectiveCamera,
 } from "@react-three/drei";
 import { PointerEvents } from "@react-three/xr";
-import { loadStl } from "@/utils/loadStl.ts";
-import { useEffect, useState } from "react";
 import { OrbitHandles } from "@react-three/handle";
+import { useAppStore } from "@/appStore.ts";
+import { useEffect } from "react";
+import { loadStl } from "@/utils/loadStl.ts";
 
 function App() {
-  const [mesh, setMesh] = useState();
+  const mesh = useAppStore((s) => s.threeMesh);
+
+  const slicingPlanes = useAppStore((s) => s.slicingPlanes);
+
   useEffect(() => {
-    loadStl().then(setMesh);
+    loadStl();
   }, []);
   return (
     <div className={"min-h-screen flex flex-col"}>
@@ -29,6 +33,18 @@ function App() {
           {mesh ? (
             <primitive object={mesh} scale={0.01} rotation-x={-Math.PI / 2} />
           ) : null}
+          {slicingPlanes.map((p) => (
+            <primitive key={p.id} object={p.planeHelper} />
+          ))}
+          {slicingPlanes.map((p) => (
+            <primitive
+              key={p.id}
+              scale={0.01}
+              object={p.crossSectionHelper}
+              rotation-z={Math.PI / 2}
+              rotation-y={-Math.PI / 2}
+            />
+          ))}
           <axesHelper rotation-x={-Math.PI / 2} castShadow={false} />
         </Canvas>
       </div>
