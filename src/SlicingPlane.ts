@@ -13,7 +13,7 @@ import { contourToLines } from "@/utils/asdf.ts";
 let id = 0;
 
 export class SlicingPlane {
-  plane = new Plane();
+  plane = new Plane(new Vector3(1, 0, 0), 0.1);
   planeHelper = new PlaneHelper(this.plane);
   crossSectionHelper;
   id = id++;
@@ -29,16 +29,13 @@ export class SlicingPlane {
     );
     const m = new Matrix4().makeRotationFromQuaternion(q);
     const rotation = new Euler().setFromRotationMatrix(m);
-    console.log(rotation);
 
     const rotationArray = [rotation.x, rotation.y, rotation.z].map(
       MathUtils.radToDeg,
     );
-
-    this.crossSection = this.manifold
-      .rotate(rotationArray)
-      .slice(this.plane.constant);
+    const constant = this.plane.constant * 100;
+    this.crossSection = this.manifold.rotate(rotationArray).slice(constant);
     const polygons = this.crossSection.toPolygons();
-    this.crossSectionHelper = contourToLines(polygons, this.plane.constant);
+    this.crossSectionHelper = contourToLines(polygons, constant);
   }
 }
